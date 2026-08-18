@@ -1,117 +1,97 @@
 import { Link } from "react-router-dom";
-import { whyWebsite } from "../data/brand";
+import { useTranslation } from "react-i18next";
+import { REASON_ICONS, DECORATIVE } from "../constants/emojis";
 
-const digitalPresence = [
-  {
-    platform: "YouTube",
-    icon: "▶",
+const PLATFORM_KEYS = ["youtube", "tiktok", "instagram", "spotify"] as const;
+const PLATFORM_META = {
+  youtube: {
+    icon: "\u25b6",
     color: "bg-red-600",
     handle: "@clubedopititico",
     url: "https://youtube.com/@clubedopititico",
-    type: "Canal de vídeos",
-    content:
-      "Músicas interativas, vídeos educativos, conteúdo de Libras para bebês",
-    audience: "Canal ativo · presença confirmada",
-    highlight: "Canal principal com vídeos completos",
   },
-  {
-    platform: "TikTok",
-    icon: "♪",
+  tiktok: {
+    icon: "\u266a",
     color: "bg-black",
     handle: "@clubedopititico",
     url: "https://www.tiktok.com/@clubedopititico",
-    type: "Short-form video",
-    content: "Clipes curtos de músicas, trechos de vídeos, conteúdo viral",
-    audience: "41,2K seguidores · 98K curtidas",
-    highlight: "Vídeo com 1,9 milhão de visualizações",
   },
-  {
-    platform: "Instagram",
-    icon: "📷",
+  instagram: {
+    icon: "\uD83D\uDCF7",
     color: "bg-gradient-to-br from-pink-500 to-violet-600",
     handle: "@clubedopititico",
     url: "https://www.instagram.com/clubedopititico/",
-    type: "Fotos e Reels",
-    content: "Bastidores, lançamentos, interação com pais",
-    audience: "Perfil ativo · dados não identificados publicamente",
-    highlight: "Ponto de contato direto com a comunidade",
   },
-  {
-    platform: "Spotify",
-    icon: "🎵",
+  spotify: {
+    icon: DECORATIVE.note,
     color: "bg-green-600",
     handle: "Clube do Pititico",
     url: "https://open.spotify.com/search/Clube%20do%20Pititico",
-    type: "Streaming de música",
-    content: "Músicas educativas disponíveis para ouvir sem vídeo",
-    audience:
-      "Presente no Spotify, Deezer, Apple Music, Amazon Music, YouTube Music",
-    highlight: "Presença em 5+ plataformas de streaming",
   },
-];
-
-const opportunityMap = [
-  {
-    category: "Hoje (Redes Sociais)",
-    items: ["YouTube", "TikTok", "Instagram", "Spotify"],
-    color: "bg-gray-100 border-gray-300 text-gray-700",
-    icon: "📱",
-  },
-  {
-    category: "Com o Site Próprio",
-    items: [
-      "Músicas organizadas por tema e idade",
-      "Atividades interativas",
-      "Área para pais",
-      "Plataforma para professores",
-      "Agenda de eventos",
-      "Área de parcerias",
-      "SEO e descoberta orgânica",
-      "Comunidade própria",
-    ],
-    color: "bg-violet-100 border-violet-300 text-violet-800",
-    icon: "🏠",
-  },
+};
+const STEP_COLORS = [
+  "bg-white/15",
+  "bg-white/15",
+  "bg-white/15",
+  "bg-white/15",
 ];
 
 export default function PropostaPage() {
+  const { t } = useTranslation();
+
+  const whyWebsite = t("data.whyWebsite", { returnObjects: true }) as {
+    title: string;
+    description: string;
+  }[];
+  const pocItems = t("proposal.pocItems", { returnObjects: true }) as string[];
+  const nextSteps = t("proposal.nextSteps", { returnObjects: true }) as {
+    phase: string;
+    title: string;
+    desc: string;
+  }[];
+  const songs = t("proposal.songs", { returnObjects: true }) as string[];
+  const todayItems = t("proposal.todayItems", {
+    returnObjects: true,
+  }) as string[];
+  const withSiteItems = t("proposal.withSiteItems", {
+    returnObjects: true,
+  }) as string[];
+
   return (
     <div className="min-h-screen pt-16">
-      {/* Hero */}
       <div className="bg-gradient-to-br from-indigo-700 via-violet-700 to-purple-700 py-20 px-4 text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-10 left-16 text-4xl opacity-30 floating">
-            💡
+            {DECORATIVE.light}
           </div>
           <div
             className="absolute top-20 right-20 text-3xl opacity-30 floating"
             style={{ animationDelay: "1s" }}
           >
-            🚀
+            {DECORATIVE.rocket}
           </div>
           <div
             className="absolute bottom-12 left-1/4 text-3xl opacity-30 floating"
             style={{ animationDelay: "0.8s" }}
           >
-            💎
+            {DECORATIVE.gem}
           </div>
           <div
             className="absolute bottom-8 right-1/4 text-4xl opacity-30 floating"
             style={{ animationDelay: "1.5s" }}
           >
-            🏠
+            {DECORATIVE.house}
           </div>
         </div>
         <div className="relative z-10 max-w-3xl mx-auto">
           <div className="inline-block bg-yellow-400/20 border border-yellow-400/40 text-yellow-300 text-sm font-bold px-4 py-1 rounded-full mb-6">
-            💡 Argumento comercial desta POC
+            {t("proposal.badge")}
           </div>
           <h1 className="font-black text-4xl md:text-5xl mb-4">
-            Por que ter uma casa própria?
+            {t("proposal.heroTitle")}
           </h1>
           <p className="text-white/90 text-xl max-w-2xl mx-auto">
-            Vocês já construíram a audiência. Agora podem construir a casa
-            oficial dessa audiência.
+            {t("proposal.heroSubtitle")}
           </p>
         </div>
         <div className="absolute bottom-0 left-0 right-0">
@@ -129,105 +109,128 @@ export default function PropostaPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-16">
-        {/* Digital presence map */}
         <div className="mb-16">
-          <h2 className="section-title mb-3">Presença digital atual</h2>
+          <h2 className="section-title mb-3">{t("proposal.presenceTitle")}</h2>
           <p className="text-gray-500 mb-8 max-w-xl">
-            O Clube do Pititico está em múltiplas plataformas — todas
-            controladas por terceiros.
+            {t("proposal.presenceSubtitle")}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {digitalPresence.map((p) => (
-              <a
-                key={p.platform}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card-hover bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden group"
-              >
-                <div
-                  className={`${p.color} p-4 flex items-center gap-3 text-white`}
+            {PLATFORM_KEYS.map((key) => {
+              const meta = PLATFORM_META[key];
+              const info = t(`proposal.platformTypes.${key}`, {
+                returnObjects: true,
+              }) as {
+                type: string;
+                content: string;
+                audience: string;
+                highlight: string;
+              };
+              return (
+                <a
+                  key={key}
+                  href={meta.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="card-hover bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden group"
                 >
-                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold">
-                    {p.icon}
+                  <div
+                    className={`${meta.color} p-4 flex items-center gap-3 text-white`}
+                  >
+                    <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold">
+                      {meta.icon}
+                    </div>
+                    <div>
+                      <div className="font-black text-lg capitalize">
+                        {key.charAt(0).toUpperCase() + key.slice(1)}
+                      </div>
+                      <div className="text-white/70 text-sm">{meta.handle}</div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="font-black text-lg">{p.platform}</div>
-                    <div className="text-white/70 text-sm">{p.handle}</div>
+                  <div className="p-4">
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
+                      {info.type}
+                    </div>
+                    <div className="text-sm text-gray-700 mb-2">
+                      {info.content}
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                      <span>👥</span> {info.audience}
+                    </div>
+                    <div className="mt-2 text-xs text-violet-600 font-semibold">
+                      {DECORATIVE.star} {info.highlight}
+                    </div>
                   </div>
-                </div>
-                <div className="p-4">
-                  <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">
-                    {p.type}
-                  </div>
-                  <div className="text-sm text-gray-700 mb-2">{p.content}</div>
-                  <div className="flex items-center gap-2 text-xs text-gray-500">
-                    <span>👥</span> {p.audience}
-                  </div>
-                  <div className="mt-2 text-xs text-violet-600 font-semibold">
-                    ⭐ {p.highlight}
-                  </div>
-                </div>
-              </a>
-            ))}
+                </a>
+              );
+            })}
           </div>
         </div>
 
-        {/* Today vs With a site */}
         <div className="mb-16">
           <h2 className="section-title mb-8 text-center">
-            O ecossistema que poderia existir
+            {t("proposal.ecosystemTitle")}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {opportunityMap.map((col) => (
-              <div
-                key={col.category}
-                className={`rounded-3xl p-6 border-2 ${col.color}`}
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-3xl">{col.icon}</span>
-                  <h3 className="font-black text-xl">{col.category}</h3>
-                </div>
-                <ul className="space-y-2">
-                  {col.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2 font-semibold text-sm"
-                    >
-                      <span>→</span> {item}
-                    </li>
-                  ))}
-                </ul>
+            <div className="rounded-3xl p-6 border-2 bg-gray-100 border-gray-300 text-gray-700">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-3xl">{DECORATIVE.note}</span>
+                <h3 className="font-black text-xl">
+                  {t("proposal.todayLabel")}
+                </h3>
               </div>
-            ))}
+              <ul className="space-y-2">
+                {todayItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 font-semibold text-sm"
+                  >
+                    <span>{DECORATIVE.arrow}</span> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl p-6 border-2 bg-violet-100 border-violet-300 text-violet-800">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="text-3xl">{DECORATIVE.house}</span>
+                <h3 className="font-black text-xl">
+                  {t("proposal.withSiteLabel")}
+                </h3>
+              </div>
+              <ul className="space-y-2">
+                {withSiteItems.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 font-semibold text-sm"
+                  >
+                    <span>{DECORATIVE.arrow}</span> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* 5 reasons */}
         <div className="mb-16">
-          <h2 className="section-title mb-3">
-            5 razões para ter um site próprio
-          </h2>
+          <h2 className="section-title mb-3">{t("proposal.reasonsTitle")}</h2>
           <p className="text-gray-500 mb-10 max-w-xl">
-            Não é sobre ter mais um lugar na internet. É sobre ter um espaço que
-            pertence ao Clube do Pititico.
+            {t("proposal.reasonsSubtitle")}
           </p>
           <div className="space-y-6">
             {whyWebsite.map((reason, i) => (
               <div
-                key={reason.number}
+                key={reason.title}
                 className="flex gap-5 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 card-hover"
               >
                 <div className="flex-shrink-0">
                   <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
                     <span className="text-white font-black text-xl">
-                      {reason.number}
+                      0{i + 1}
                     </span>
                   </div>
                 </div>
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-2xl">{reason.icon}</span>
+                    <span className="text-2xl">{REASON_ICONS[i]}</span>
                     <h3 className="font-black text-lg text-gray-900">
                       {reason.title}
                     </h3>
@@ -241,28 +244,18 @@ export default function PropostaPage() {
           </div>
         </div>
 
-        {/* What this POC demonstrates */}
         <div className="mb-16 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-3xl p-8 border border-yellow-200">
           <div className="flex items-start gap-4 mb-5">
-            <span className="text-4xl">🔎</span>
+            <span className="text-4xl">{DECORATIVE.sparkles}</span>
             <div>
               <h3 className="font-black text-xl text-amber-900 mb-1">
-                O que esta POC demonstra
+                {t("proposal.pocTitle")}
               </h3>
-              <div className="tag tag-concept">💡 Proof of Concept</div>
+              <div className="tag tag-concept">{t("common.pocBadge")}</div>
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
-            {[
-              "Pesquisa e análise da presença digital atual do Clube do Pititico",
-              "Estrutura de site que organiza músicas, atividades e plataformas em um só lugar",
-              "Área educativa com jornada música → atividade → aprendizado",
-              "Seção para pais, com recomendações por faixa etária",
-              "Área para professores com sugestões pedagógicas",
-              "Página de parcerias com proposta de valor comercial",
-              "Design visual baseado na identidade real da marca",
-              "Totalmente responsivo e navegável",
-            ].map((item) => (
+            {pocItems.map((item) => (
               <div key={item} className="flex items-start gap-2">
                 <span className="text-green-500 font-bold mt-0.5">✓</span>
                 <span>{item}</span>
@@ -271,74 +264,60 @@ export default function PropostaPage() {
           </div>
         </div>
 
-        {/* Research summary */}
         <div className="mb-16 bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
           <h3 className="font-black text-xl text-gray-900 mb-5">
-            Resumo da pesquisa
+            {t("proposal.researchTitle")}
           </h3>
           <div className="space-y-4 text-sm text-gray-600">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
-              <div>
-                <strong className="text-gray-800">Nome da marca:</strong> Clube
-                do Pititico
-              </div>
-              <div>
-                <strong className="text-gray-800">Apresentadora:</strong> Tia
-                Bella
-              </div>
-              <div>
-                <strong className="text-gray-800">Foco:</strong> Desenvolvimento
-                da fala em bebês e crianças
-              </div>
-              <div>
-                <strong className="text-gray-800">Faixa etária:</strong> 0 a 5
-                anos
-              </div>
-              <div>
-                <strong className="text-gray-800">Diferencial:</strong> Libras
-                para bebês + músicas originais
-              </div>
-              <div>
-                <strong className="text-gray-800">Cores identificadas:</strong>{" "}
-                Azul e Roxo/Violeta
-              </div>
-              <div>
-                <strong className="text-gray-800">TikTok:</strong>{" "}
-                @clubedopititico · 41,2K seguidores
-              </div>
-              <div>
-                <strong className="text-gray-800">YouTube:</strong>{" "}
-                @clubedopititico · canal ativo
-              </div>
-              <div>
-                <strong className="text-gray-800">Instagram:</strong>{" "}
-                @clubedopititico · ativo
-              </div>
-              <div>
-                <strong className="text-gray-800">Streaming:</strong> Spotify,
-                Deezer, Apple Music, Amazon Music, YouTube Music
-              </div>
+              {(
+                [
+                  "brand",
+                  "host",
+                  "focus",
+                  "age",
+                  "differentiator",
+                  "colors",
+                  "tiktok",
+                  "youtube",
+                  "instagram",
+                  "streaming",
+                ] as const
+              ).map((field) => (
+                <div key={field}>
+                  <strong className="text-gray-800">
+                    {t(`proposal.researchFields.${field}`)}:
+                  </strong>{" "}
+                  {t(`proposal.researchFields.${field}Value`, {
+                    defaultValue: "",
+                  }) ||
+                    (field === "tiktok"
+                      ? t("proposal.researchFields.tiktokValue")
+                      : field === "youtube"
+                        ? t("proposal.researchFields.youtubeValue")
+                        : field === "instagram"
+                          ? t("proposal.researchFields.instagramValue")
+                          : field === "streaming"
+                            ? t("proposal.researchFields.streamingValue")
+                            : field === "brand"
+                              ? "Clube do Pititico"
+                              : field === "host"
+                                ? "Tia Bella"
+                                : "")}
+                </div>
+              ))}
             </div>
             <div className="mt-4 pt-4 border-t border-gray-100">
               <strong className="text-gray-800">
-                Músicas identificadas publicamente:
+                {t("proposal.researchFields.songsFound")}:
               </strong>
               <div className="flex flex-wrap gap-2 mt-2">
-                {[
-                  "O Jacaré foi Passear lá na Lagoa",
-                  "Meu Pintinho Amarelinho",
-                  "O Pititico tem um Sítio IA-IA-O",
-                  "A Roda do Ônibus Roda Roda",
-                  "Se Você Está Contente",
-                  "Mamãe e Papai",
-                  "Sinais para Bebês (Libras)",
-                  "Alfabeto",
-                ].map((s) => (
+                {songs.map((s) => (
                   <span
                     key={s}
                     className="bg-violet-100 text-violet-800 text-xs font-semibold px-2 py-1 rounded-full"
                   >
-                    🎵 {s}
+                    {DECORATIVE.note} {s}
                   </span>
                 ))}
               </div>
@@ -346,38 +325,16 @@ export default function PropostaPage() {
           </div>
         </div>
 
-        {/* Next steps */}
         <div className="bg-gradient-to-br from-violet-700 to-blue-700 rounded-3xl p-10 text-white">
-          <div className="text-5xl mb-4 text-center">🚀</div>
+          <div className="text-5xl mb-4 text-center">{DECORATIVE.rocket}</div>
           <h3 className="font-black text-2xl md:text-3xl mb-4 text-center">
-            Próximos passos
+            {t("proposal.nextStepsTitle")}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            {[
-              {
-                phase: "Fase 1",
-                title: "Validação do conceito",
-                desc: "Apresentação desta POC, coleta de feedback e alinhamento da visão estratégica.",
-              },
-              {
-                phase: "Fase 2",
-                title: "Design e identidade",
-                desc: "Desenvolvimento da identidade visual completa para o site, com todos os personagens e elementos.",
-              },
-              {
-                phase: "Fase 3",
-                title: "Desenvolvimento",
-                desc: "Construção do site real com CMS, integração com YouTube/Spotify API, área educativa.",
-              },
-              {
-                phase: "Fase 4",
-                title: "Lançamento e crescimento",
-                desc: "SEO, campanha de lançamento, material de imprensa e estratégia de crescimento.",
-              },
-            ].map((step) => (
+            {nextSteps.map((step, i) => (
               <div
                 key={step.phase}
-                className="bg-white/15 rounded-2xl p-4 backdrop-blur-sm"
+                className={`${STEP_COLORS[i]} rounded-2xl p-4 backdrop-blur-sm bg-white/15`}
               >
                 <div className="text-yellow-300 font-black text-sm mb-1">
                   {step.phase}
@@ -392,7 +349,7 @@ export default function PropostaPage() {
               to="/parcerias"
               className="btn-secondary bg-white text-violet-700 border-white inline-flex"
             >
-              💬 Vamos conversar?
+              {t("proposal.ctaLink")}
             </Link>
           </div>
         </div>

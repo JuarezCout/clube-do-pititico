@@ -1,1 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap');
 @import "tailwindcss";
+
+/* â”€â”€ Brand palette (extracted from official channel banner) â”€ */
+:root {
+  --sky:        #B8DEF5;
+  --sky-dark:   #7EC0EE;
+  --sky-light:  #E8F5FF;
+  --purple:     #6B35C0;
+  --purple-dark:#4A1D96;
+  --purple-light:#EDE9FE;
+  --yellow:     #F5C428;
+  --yellow-dark:#D4A017;
+  --green:      #6BC940;
+  --pink:       #F76C9E;
+  --orange:     #F5812A;
+  --red:        #E8344A;
+  --teal:       #3BBFDC;
+  --cloud:      #F0F8FF;
+  --text-dark:  #2D1B4E;
+  --text-mid:   #5B4A8A;
+}
+
+/* â”€â”€ Global â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: #F5F9FF;
+  color: var(--text-dark);
+}
+
+/* â”€â”€ Typography â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.font-fredoka { font-family: "Fredoka", sans-serif; }
+
+.hero-title {
+  font-family: "Fredoka", sans-serif;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+
+/* â”€â”€ Rainbow logo letters â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.rainbow-text span:nth-child(1)  { color: var(--red); }
+.rainbow-text span:nth-child(2)  { color: var(--orange); }
+.rainbow-text span:nth-child(3)  { color: var(--yellow); }
+.rainbow-text span:nth-child(4)  { color: var(--green); }
+.rainbow-text span:nth-child(5)  { color: var(--teal); }
+.rainbow-text span:nth-child(6)  { color: var(--purple); }
+.rainbow-text span:nth-child(7)  { color: var(--pink); }
+.rainbow-text span:nth-child(8)  { color: var(--red); }
+.rainbow-text span:nth-child(9)  { color: var(--orange); }
+.rainbow-text span:nth-child(10) { color: var(--yellow); }
+
+/* â”€â”€ Cloud decoration â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.cloud {
+  background: white;
+  border-radius: 50px;
+  position: relative;
+}
+.cloud::before, .cloud::after {
+  content: '';
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+.cloud::before { width: 55%; height: 130%; top: -40%; left: 15%; }
+.cloud::after  { width: 40%; height: 110%; top: -30%; left: 50%; }
+
+/* â”€â”€ Buttons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.btn-sun {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--yellow);
+  color: var(--text-dark);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.85rem 2rem;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 var(--yellow-dark);
+}
+.btn-sun:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--yellow-dark); }
+.btn-sun:active { transform: translateY(2px);  box-shadow: 0 2px 0 var(--yellow-dark); }
+
+.btn-purple {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--purple);
+  color: white;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.85rem 2rem;
+  border-radius: 9999px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 var(--purple-dark);
+}
+.btn-purple:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--purple-dark); }
+.btn-purple:active { transform: translateY(2px);  box-shadow: 0 2px 0 var(--purple-dark); }
+
+/* keep old alias */
+.btn-violet { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--purple); color: white; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.1rem; padding: 0.85rem 2rem; border-radius: 9999px; transition: transform 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 4px 0 var(--purple-dark); }
+.btn-violet:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--purple-dark); }
+.btn-violet:active { transform: translateY(2px);  box-shadow: 0 2px 0 var(--purple-dark); }
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  color: var(--purple);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  border: 2.5px solid white;
+  transition: all 0.15s ease;
+}
+.btn-white:hover { background: transparent; color: white; }
+
+/* â”€â”€ Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 1.5rem;
+}
+.card-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(107,53,192,0.15);
+}
+
+/* â”€â”€ Tags â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.tag { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.65rem; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.tag-concept  { background: #FEF3C7; color: #92400E; border: 1px dashed #F59E0B; }
+.tag-real     { background: #D1FAE5; color: #065F46; border: 1px solid #10B981; }
+
+/* â”€â”€ Animations â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.float { animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.bounce-gentle { animation: bounceGentle 2s ease-in-out infinite; }
+@keyframes bounceGentle { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+
+.spin-slow { animation: spinSlow 12s linear infinite; }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* â”€â”€ Skill pill â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.skill-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 2px 12px rgba(107,53,192,0.08);
+  transition: transform 0.15s ease;
+}
+.skill-pill:hover { transform: scale(1.03); }
+
+/* â”€â”€ Testimonial card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.testimonial {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(107,53,192,0.1);
+}
+

@@ -1,125 +1,123 @@
 import { Link } from "react-router-dom";
-import { Play, Download, BookOpen, School } from "lucide-react";
-import { songs } from "../data/brand";
+import { Play } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
+  SONGS_EMOJI,
+  AREA_ICONS,
+  MATERIALS_ICONS,
+  DECORATIVE,
+} from "../constants/emojis";
 
-const teachingIdeas = [
-  {
-    subject: "Linguagem e Comunicação",
-    icon: "💬",
-    color: "bg-blue-50 border-blue-200 text-blue-800",
-    accent: "text-blue-600",
-    ideas: [
-      "Use músicas para expandir o vocabulário de forma natural",
-      "Repita palavras novas durante e depois da música",
-      "Estimule a criança a completar trechos da música",
-      "Trabalhe rimas e aliterações com as músicas do Pititico",
-    ],
-  },
-  {
-    subject: "Matemática Inicial",
-    icon: "🔢",
-    color: "bg-green-50 border-green-200 text-green-800",
-    accent: "text-green-600",
-    ideas: [
-      "Conte os animais que aparecem nas músicas",
-      "Organize sequências usando personagens das histórias",
-      "Use os ritmos para aprender noção de tempo e sequência",
-    ],
-  },
-  {
-    subject: "Arte e Expressão",
-    icon: "🎨",
-    color: "bg-pink-50 border-pink-200 text-pink-800",
-    accent: "text-pink-600",
-    ideas: [
-      "Desenhe os personagens das músicas após ouvi-las",
-      "Use a música para trabalhar expressão corporal e dança",
-      "Crie fantoches dos personagens para encenar as músicas",
-    ],
-  },
-  {
-    subject: "Ciências e Natureza",
-    icon: "🌱",
-    color: "bg-emerald-50 border-emerald-200 text-emerald-800",
-    accent: "text-emerald-600",
-    ideas: [
-      "Explore os habitats dos animais das músicas",
-      "Converse sobre a vida na fazenda com 'O Pititico tem um Sítio'",
-      "Pesquise junto com as crianças sobre os animais cantados",
-    ],
-  },
-  {
-    subject: "Emoções e Convivência",
-    icon: "💛",
-    color: "bg-yellow-50 border-yellow-200 text-yellow-800",
-    accent: "text-yellow-600",
-    ideas: [
-      "Use 'Se Você Está Contente' para iniciar conversas sobre emoções",
-      "Crie um termômetro das emoções baseado na música",
-      "Role-play de situações usando as músicas como contexto",
-    ],
-  },
-  {
-    subject: "Inclusão e Libras",
-    icon: "🤟",
-    color: "bg-violet-50 border-violet-200 text-violet-800",
-    accent: "text-violet-600",
-    ideas: [
-      "Apresente os sinais de Libras dos vídeos do Pititico",
-      "Crie um quadro de sinais básicos para a sala de aula",
-      "Incentive toda a turma a aprender sinais — não apenas alunos surdos",
-    ],
-  },
+const SONG_IDS = [
+  "jacare",
+  "pintinho",
+  "sitio",
+  "onibus",
+  "contente",
+  "mamae-papai",
 ];
-
-const suggestedSongs = songs.map((s) => ({
-  ...s,
-  teacherHighlight: s.forTeachers,
-}));
+const SONG_EMOJIS = SONGS_EMOJI;
+const SONG_COLORS: Record<
+  string,
+  { gradient: string; bg: string; text: string }
+> = {
+  jacare: {
+    gradient: "from-green-400 to-emerald-600",
+    bg: "bg-green-50",
+    text: "text-green-800",
+  },
+  pintinho: {
+    gradient: "from-yellow-300 to-amber-500",
+    bg: "bg-yellow-50",
+    text: "text-yellow-800",
+  },
+  sitio: {
+    gradient: "from-blue-400 to-indigo-600",
+    bg: "bg-blue-50",
+    text: "text-blue-800",
+  },
+  onibus: {
+    gradient: "from-orange-400 to-red-500",
+    bg: "bg-orange-50",
+    text: "text-orange-800",
+  },
+  contente: {
+    gradient: "from-pink-400 to-rose-500",
+    bg: "bg-pink-50",
+    text: "text-pink-800",
+  },
+  "mamae-papai": {
+    gradient: "from-violet-400 to-purple-600",
+    bg: "bg-violet-50",
+    text: "text-violet-800",
+  },
+};
+const AREA_KEYS = [
+  "language",
+  "math",
+  "art",
+  "science",
+  "emotions",
+  "inclusion",
+] as const;
+const AREA_COLORS: Record<string, string> = {
+  language: "bg-blue-50 border-blue-200 text-blue-800",
+  math: "bg-green-50 border-green-200 text-green-800",
+  art: "bg-pink-50 border-pink-200 text-pink-800",
+  science: "bg-emerald-50 border-emerald-200 text-emerald-800",
+  emotions: "bg-yellow-50 border-yellow-200 text-yellow-800",
+  inclusion: "bg-violet-50 border-violet-200 text-violet-800",
+};
+const YOUTUBE_URL = "https://youtube.com/@clubedopititico";
 
 export default function ProfessoresPage() {
+  const { t } = useTranslation();
+
+  const pillars = ["music", "libras", "base"] as const;
+  const materials = t("teachers.materials", {
+    returnObjects: true,
+  }) as string[];
+
   return (
     <div className="min-h-screen pt-16">
-      {/* Hero */}
       <div className="bg-gradient-to-br from-emerald-500 to-teal-600 py-20 px-4 text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-10 left-16 text-4xl opacity-40 floating">
-            📚
+            {DECORATIVE.book}
           </div>
           <div
             className="absolute top-20 right-20 text-3xl opacity-40 floating"
             style={{ animationDelay: "1s" }}
           >
-            ✏️
+            {DECORATIVE.pencil}
           </div>
           <div
-            className="absolute bottom-12 left-1/4 text-3xl opacity-40 floating"
+            className="absolute bottom-10 left-1/4 text-3xl opacity-40 floating"
             style={{ animationDelay: "0.8s" }}
           >
-            🎵
+            {DECORATIVE.note}
           </div>
           <div
             className="absolute bottom-8 right-1/4 text-4xl opacity-40 floating"
             style={{ animationDelay: "1.5s" }}
           >
-            ⭐
+            {DECORATIVE.star}
           </div>
         </div>
         <div className="relative z-10 max-w-3xl mx-auto">
-          <div className="text-6xl mb-4">🏫</div>
+          <div className="text-6xl mb-4">{DECORATIVE.book}</div>
           <h1 className="font-black text-4xl md:text-5xl mb-4">
-            Leve o Pititico para a sala de aula
+            {t("teachers.heroTitle")}
           </h1>
           <p className="text-white/90 text-xl max-w-xl mx-auto mb-3">
-            Músicas interativas como ferramenta de apoio educativo
+            {t("teachers.heroSubtitle")}
           </p>
           <p className="text-white/70 max-w-lg mx-auto text-sm">
-            Esta é uma proposta demonstrativa de como o Clube do Pititico
-            poderia evoluir para uma ferramenta pedagógica completa.
+            {t("teachers.heroDescription")}
           </p>
           <div className="mt-4">
             <span className="tag tag-concept bg-white/20 text-white border-white/30">
-              💡 Proposta futura
+              {t("teachers.badge")}
             </span>
           </div>
         </div>
@@ -138,179 +136,166 @@ export default function ProfessoresPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-16">
-        {/* Value proposition */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {[
-            {
-              icon: "🎵",
-              title: "Músicas com propósito",
-              desc: "Cada música foi pensada para trabalhar uma habilidade específica — da fala às emoções.",
-            },
-            {
-              icon: "🤟",
-              title: "Inclusão com Libras",
-              desc: "O Pititico traz Língua de Sinais de forma natural, incluindo todas as crianças.",
-            },
-            {
-              icon: "👶",
-              title: "Base na Educação Infantil",
-              desc: "Conteúdo alinhado com o desenvolvimento de crianças de 0 a 5 anos, BNCC inclusa.",
-            },
-          ].map((p) => (
+          {pillars.map((key) => (
             <div
-              key={p.title}
+              key={key}
               className="card-hover bg-white rounded-3xl p-6 shadow-sm border border-gray-100 text-center"
             >
-              <div className="text-4xl mb-3">{p.icon}</div>
+              <div className="text-4xl mb-3">
+                {" "}
+                {key === "music"
+                  ? DECORATIVE.note
+                  : key === "libras"
+                    ? "\uD83E\uDD1F"
+                    : DECORATIVE.book}
+              </div>
               <h3 className="font-black text-lg text-gray-900 mb-2">
-                {p.title}
+                {t(`teachers.pillars.${key}.title`)}
               </h3>
-              <p className="text-gray-500 text-sm leading-relaxed">{p.desc}</p>
+              <p className="text-gray-500 text-sm leading-relaxed">
+                {t(`teachers.pillars.${key}.desc`)}
+              </p>
             </div>
           ))}
         </div>
 
-        {/* Teaching ideas by subject */}
         <div className="mb-16">
-          <h2 className="section-title mb-3">
-            Sugestões por área do conhecimento
-          </h2>
+          <h2 className="section-title mb-3">{t("teachers.ideasTitle")}</h2>
           <p className="text-gray-500 mb-8 max-w-xl">
-            Como usar as músicas do Pititico em diferentes momentos da sua aula
+            {t("teachers.ideasSubtitle")}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {teachingIdeas.map((area) => (
-              <div
-                key={area.subject}
-                className={`rounded-3xl p-5 border ${area.color}`}
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-3xl">{area.icon}</span>
-                  <h3 className={`font-black text-lg ${area.accent}`}>
-                    {area.subject}
-                  </h3>
+            {AREA_KEYS.map((key) => {
+              const ideas = t(`teachers.areas.${key}.ideas`, {
+                returnObjects: true,
+              }) as string[];
+              return (
+                <div
+                  key={key}
+                  className={`rounded-3xl p-5 border ${AREA_COLORS[key]}`}
+                >
+                  <div className="flex items-center gap-3 mb-3">
+                    <span className="text-3xl">{AREA_ICONS[key]}</span>
+                    <h3 className="font-black text-lg">
+                      {t(`teachers.areas.${key}.subject`)}
+                    </h3>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {ideas.map((idea) => (
+                      <li
+                        key={idea}
+                        className="flex items-start gap-2 text-sm text-gray-700"
+                      >
+                        <span className="mt-0.5">→</span> {idea}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-1.5">
-                  {area.ideas.map((idea) => (
-                    <li
-                      key={idea}
-                      className="flex items-start gap-2 text-sm text-gray-700"
-                    >
-                      <span className="mt-0.5">→</span> {idea}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        {/* Songs for classroom */}
         <div className="mb-16">
-          <h2 className="section-title mb-6">Músicas para a sala de aula</h2>
+          <h2 className="section-title mb-6">{t("teachers.songsTitle")}</h2>
           <div className="space-y-4">
-            {suggestedSongs.map((song) => (
-              <div
-                key={song.id}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden"
-              >
-                <div className="flex items-stretch">
-                  <div
-                    className={`bg-gradient-to-r ${song.color} w-20 flex-shrink-0 flex items-center justify-center text-4xl`}
-                  >
-                    {song.emoji}
-                  </div>
-                  <div className="p-4 flex-1">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div
-                          className={`text-xs font-bold uppercase tracking-wider ${song.textColor} mb-1`}
-                        >
-                          {song.theme}
+            {SONG_IDS.map((id) => {
+              const c = SONG_COLORS[id];
+              return (
+                <div
+                  key={id}
+                  className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden"
+                >
+                  <div className="flex items-stretch">
+                    <div
+                      className={`bg-gradient-to-r ${c.gradient} w-20 flex-shrink-0 flex items-center justify-center text-4xl`}
+                    >
+                      {SONG_EMOJIS[id]}
+                    </div>
+                    <div className="p-4 flex-1">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div
+                            className={`text-xs font-bold uppercase tracking-wider ${c.text} mb-1`}
+                          >
+                            {t(`data.songs.${id}.theme`)}
+                          </div>
+                          <h4 className="font-black text-gray-900 mb-1">
+                            {t(`data.songs.${id}.title`)}
+                          </h4>
+                          <p className="text-gray-500 text-sm leading-relaxed">
+                            {t(`data.songs.${id}.forTeachers`)}
+                          </p>
+                          <div className="mt-2">
+                            <span className="tag tag-concept">
+                              {t("common.futureConcept")}
+                            </span>
+                          </div>
                         </div>
-                        <h4 className="font-black text-gray-900 mb-1">
-                          {song.title}
-                        </h4>
-                        <p className="text-gray-500 text-sm leading-relaxed">
-                          {song.teacherHighlight}
-                        </p>
-                        <div className="mt-2">
-                          <span className="tag tag-concept">
-                            💡 Proposta futura
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex flex-col gap-2 flex-shrink-0">
                         <a
-                          href={song.youtubeSearch}
+                          href={YOUTUBE_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full hover:bg-red-500 transition-colors"
+                          className="flex items-center gap-1 bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full hover:bg-red-500 transition-colors flex-shrink-0"
                         >
-                          <Play className="w-3 h-3 fill-white" /> YouTube
+                          <Play className="w-3 h-3 fill-white" />{" "}
+                          {t("common.youtube")}
                         </a>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
-        {/* Materials teaser */}
         <div className="mb-16 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-200">
           <div className="flex items-center gap-4 mb-5">
             <div className="text-4xl">📄</div>
             <div>
               <h3 className="font-black text-xl text-emerald-900">
-                Materiais Educativos
+                {t("teachers.materialsTitle")}
               </h3>
               <div className="mt-1">
-                <span className="tag tag-concept">💡 Proposta futura</span>
+                <span className="tag tag-concept">
+                  {t("common.futureConcept")}
+                </span>
               </div>
             </div>
           </div>
           <p className="text-emerald-700 mb-5">
-            Imagine ter acesso a materiais prontos para usar em sala: planos de
-            aula, fichas de atividade, cartões de vocabulário — tudo baseado nas
-            músicas do Pititico.
+            {t("teachers.materialsDescription")}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { icon: "📋", text: "Planos de aula com base nas músicas" },
-              { icon: "🖨️", text: "Fichas de atividades para imprimir" },
-              { icon: "🃏", text: "Cartões de vocabulário e imagens" },
-              { icon: "📊", text: "Guia de uso por faixa etária" },
-            ].map((item) => (
+            {materials.map((item, i) => (
               <div
-                key={item.text}
+                key={item}
                 className="flex items-center gap-3 bg-white rounded-2xl p-3 border border-emerald-100"
               >
-                <span className="text-2xl">{item.icon}</span>
+                <span className="text-2xl">{MATERIALS_ICONS[i]}</span>
                 <span className="text-sm font-semibold text-gray-700">
-                  {item.text}
+                  {item}
                 </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Contact CTA */}
         <div className="text-center bg-gradient-to-br from-emerald-600 to-teal-600 rounded-3xl p-10 text-white">
           <div className="text-5xl mb-4">🤝</div>
           <h3 className="font-black text-2xl md:text-3xl mb-4">
-            Sua escola quer usar o Pititico?
+            {t("teachers.ctaTitle")}
           </h3>
           <p className="text-white/80 max-w-lg mx-auto mb-6">
-            Entre em contato para conversar sobre parcerias com escolas, creches
-            e projetos educativos.
+            {t("teachers.ctaDescription")}
           </p>
           <Link
             to="/parcerias"
             className="btn-secondary bg-white text-emerald-700 border-white"
           >
-            → Fale com o Clube do Pititico
+            {t("teachers.ctaLink")}
           </Link>
         </div>
       </div>

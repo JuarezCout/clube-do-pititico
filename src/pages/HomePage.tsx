@@ -1,7 +1,7 @@
 ﻿import { Link } from "react-router-dom";
 import { Play, Music2, ExternalLink } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SONGS_EMOJI, FEATURE_ICONS, DECORATIVE } from "../constants/emojis";
+import { SONGS_EMOJI, DECORATIVE } from "../constants/emojis";
 
 const SONG_IDS = [
   "jacare",

@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Play, Music2, Heart, Shield, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SONGS_EMOJI, AGE_ICONS, DECORATIVE } from "../constants/emojis";
